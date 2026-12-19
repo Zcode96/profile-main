@@ -1,91 +1,106 @@
-'use client'
+import { ArrowUpRight, Download, Github, Linkedin } from 'lucide-react'
+import { profile } from '@/lib/site'
 
-import { Download, Heart, Sparkles } from 'lucide-react'
+const facts = [
+  ['education', '"B.Sc. ECE (Communication), AAU, 2027"'],
+  ['focus', '["full-stack", "security", "telecom"]'],
+  ['certified', '"Cisco CyberOps, Network Security (Honor Graduate)"'],
+  ['thesis', '"CNN modulation classification, AWGN + Rayleigh"'],
+  ['status', '"open to internships"'],
+]
 
 export function HeroSection() {
   return (
-    <section
-      id="hero"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"
-    >
-      {/* Background Decorations */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-64 h-64 bg-lavender-200/30 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-80 h-80 bg-lavender-300/20 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-lavender-100/40 rounded-full blur-3xl" />
-      </div>
+    <section id="hero" className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.35]"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgb(226 232 240) 1px, transparent 1px), linear-gradient(to bottom, rgb(226 232 240) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+          maskImage: 'radial-gradient(ellipse at top, black 40%, transparent 75%)',
+          WebkitMaskImage: 'radial-gradient(ellipse at top, black 40%, transparent 75%)',
+        }}
+      />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-          {/* Photo Area */}
-          <div className="relative group">
-            <div className="absolute -inset-4 bg-gradient-to-br from-lavender-300 to-lavender-400 rounded-full opacity-30 blur-xl group-hover:opacity-50 transition-opacity duration-500" />
-            <div className="relative">
-              <div className="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full bg-gradient-to-br from-lavender-200 to-lavender-300 p-1.5 shadow-xl">
-                <div className="w-full h-full rounded-full bg-lavender-100 flex items-center justify-center overflow-hidden">
-                  {/* Placeholder for photo - elegant initials */}
-                  <div className="text-center">
-                    <span className="font-serif text-5xl sm:text-6xl text-lavender-500 font-semibold">
-                      YA
-                    </span>
-                    <p className="text-xs text-lavender-400 mt-1 font-medium tracking-wide"></p>
-                  </div>
-                </div>
-              </div>
-              {/* Decorative elements */}
-              <div className="absolute -top-2 -right-2 w-8 h-8 bg-lavender-300 rounded-full flex items-center justify-center shadow-lg">
-                <Sparkles className="w-4 h-4 text-card" />
-              </div>
-              <div className="absolute -bottom-1 -left-1 w-6 h-6 bg-lavender-400 rounded-full flex items-center justify-center shadow-lg">
-                <Heart className="w-3 h-3 text-card" />
-              </div>
-            </div>
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:px-8">
+        <div>
+          <p className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-xs text-slate-600">
+            <span className="h-2 w-2 rounded-full bg-teal-500" />
+            {profile.location} · open to internships
+          </p>
+
+          <h1 className="mt-6 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+            {profile.name}
+          </h1>
+          <p className="mt-3 text-xl text-teal-700 sm:text-2xl">{profile.role}</p>
+
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+            Electrical and Computer Engineering (Communication) student at Addis Ababa
+            University. I build web apps that are secure by design, write small defensive
+            security tools, and turn communication theory into working code.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-2 rounded-md bg-slate-900 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-slate-700"
+            >
+              See my projects
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href={profile.cv}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-900 transition-colors hover:border-slate-900"
+            >
+              <Download className="h-4 w-4" />
+              Download CV
+            </a>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="rounded-md p-3 text-slate-600 transition-colors hover:text-slate-900"
+            >
+              <Github className="h-5 w-5" />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="rounded-md p-3 text-slate-600 transition-colors hover:text-slate-900"
+            >
+              <Linkedin className="h-5 w-5" />
+            </a>
           </div>
+        </div>
 
-          {/* Content */}
-          <div className="text-center lg:text-left max-w-xl">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-lavender-100 rounded-full mb-6">
-              <Sparkles className="w-3.5 h-3.5 text-primary" />
-              <span className="text-xs font-medium text-primary tracking-wide uppercase">
-                Welcome to my portfolio
+        <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900 shadow-2xl shadow-slate-900/20">
+          <div className="flex items-center gap-2 border-b border-slate-800 px-4 py-3">
+            <span className="h-3 w-3 rounded-full bg-slate-700" />
+            <span className="h-3 w-3 rounded-full bg-slate-700" />
+            <span className="h-3 w-3 rounded-full bg-slate-700" />
+            <span className="ml-3 font-mono text-xs text-slate-500">about.json</span>
+          </div>
+          <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-7 text-slate-300">
+            <span className="text-slate-500">{'{'}</span>
+            {'\n'}
+            {facts.map(([key, value], i) => (
+              <span key={key}>
+                {'  '}
+                <span className="text-teal-300">&quot;{key}&quot;</span>
+                <span className="text-slate-500">: </span>
+                <span className="text-amber-200">{value}</span>
+                <span className="text-slate-500">{i < facts.length - 1 ? ',' : ''}</span>
+                {'\n'}
               </span>
-            </div>
-
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-4 text-balance leading-tight">
-              Hello, I&apos;m{' '}
-              <span className="text-primary">Yididiya Abayneh</span>
-            </h1>
-
-            <p className="text-lg sm:text-xl text-muted-foreground mb-3 font-medium">
-              Electrical & Computer Engineering (Communication) Student
-            </p>
-
-            <p className="text-muted-foreground leading-relaxed mb-8 text-pretty">
-              Cisco-certified Honor Graduate focused on securing scalable cloud-based solutions 
-              through proactive vulnerability assessment and collaborative problem-solving. 
-              Skilled in MERN stack development, Python, and network security.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-              <a
-                href="#contact"
-                className="group inline-flex items-center gap-2 px-8 py-3.5 bg-primary text-primary-foreground rounded-full font-medium shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5 transition-all duration-300"
-              >
-                Get in Touch
-                <Heart className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
-              </a>
-
-              <a
-                href="https://drive.google.com/file/d/1VeR1Q9Fm8WHfb_xk7TvB4gmfXvXFHpQO/view?usp=sharing"    
-                download
-                className="group inline-flex items-center gap-2 px-8 py-3.5 bg-card border-2 border-lavender-300 text-foreground rounded-full font-medium hover:bg-lavender-50 hover:border-primary hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <Download className="w-4 h-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
-                Download CV
-              </a>
-            </div>
-          </div>
+            ))}
+            <span className="text-slate-500">{'}'}</span>
+          </pre>
         </div>
       </div>
     </section>

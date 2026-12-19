@@ -6,11 +6,13 @@ My portfolio website: who I am, my skills, experience and projects, and how to c
 
 ## Sections
 
-Hero · About · Skills · Experience · Projects · Contact
+Hero · About · Experience · Projects (filter by Security, Full-stack, Telecom) · Skills · Contact
+
+All text and links live in `lib/site.js`, so updating the site means editing one file.
 
 ## Tech stack
 
-Next.js · React · Tailwind CSS · shadcn/ui
+Next.js · React · Tailwind CSS · lucide-react icons
 
 ## Run it locally
 

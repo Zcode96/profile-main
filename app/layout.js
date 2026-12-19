@@ -1,23 +1,23 @@
-import { Playfair_Display, Inter } from 'next/font/google'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const playfair = Playfair_Display({ 
-  subsets: ['latin'],
-  variable: '--font-playfair',
-  display: 'swap',
-})
-
-const inter = Inter({ 
+const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
 })
 
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+})
+
 export const metadata = {
-  title: 'Portfolio | Electrical & Computer Engineering',
-  description: 'Professional portfolio showcasing my journey in Electrical & Computer Engineering',
-  generator: 'v0.app',
+  title: 'Yididiya Abayneh | Full-Stack Developer and Security',
+  description:
+    'Yididiya Abayneh: Electrical and Computer Engineering (Communication) student at Addis Ababa University building secure full-stack web apps, defensive security tools and telecom projects.',
   icons: {
     icon: [
       {
@@ -39,7 +39,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} bg-background scroll-smooth`}>
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable} bg-background scroll-smooth`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

@@ -1,83 +1,53 @@
-'use client'
+import { Code2, Radio, Shield } from 'lucide-react'
+import { focusAreas } from '@/lib/site'
+import { SectionHeading } from './section-heading'
 
-import { GraduationCap, Heart, MapPin, Sparkles } from 'lucide-react'
-
-const highlights = [
-  {
-    icon: GraduationCap,
-    title: 'Education',
-    description: 'B.Sc. Electrical and Computer Engineering (Communication) ',
-  },
-  {
-    icon: MapPin,
-    title: 'Location',
-    description: 'Addis Ababa, Bole, Ethiopia',
-  },
-  {
-    icon: Heart,
-    title: 'Passion',
-    description: 'Network Security & Cloud Solutions',
-  },
-]
+const icons = { web: Code2, security: Shield, telecom: Radio }
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-20 lg:py-28 relative">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-72 h-72 bg-lavender-100/50 rounded-full blur-3xl pointer-events-none" />
-      
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-lavender-100 rounded-full mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-primary" />
-            <span className="text-xs font-medium text-primary tracking-wide uppercase">
-              Get to know me
-            </span>
-          </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground text-balance">
-            About Me
-          </h2>
-        </div>
+    <section id="about" className="border-t border-slate-200 bg-white py-20 lg:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading index="01" label="About" title="Engineer first, builder by habit" />
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Content */}
-          <div className="space-y-6">
-            <p className="text-muted-foreground leading-relaxed text-pretty">
-              Fourth-year Electrical and Computer Engineering (Communication) student at CTBE 
-              with a strong foundation in network security and MERN stack development. As a 
-              Cisco-certified Honor Graduate, I am focused on securing scalable cloud-based 
-              solutions through proactive vulnerability assessment and collaborative problem-solving.
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+          <div className="space-y-5 text-slate-600 leading-relaxed">
+            <p>
+              I&apos;m a fourth-year Electrical and Computer Engineering (Communication) student at
+              the College of Technology and Built Environment, Addis Ababa University, graduating
+              in 2027.
             </p>
-            <p className="text-muted-foreground leading-relaxed text-pretty">
-              Skilled in Python, Linux administration, and vulnerability assessment, I am passionate 
-              about securing scalable cloud-based solutions and defending modern network infrastructures. 
-              I am a fast learner and detail-oriented problem solver who thrives in collaborative environments.
+            <p>
+              My work sits where three interests meet: building full-stack web apps, defending
+              systems, and the signal processing behind modern networks. I&apos;m a Cisco-certified
+              Honor Graduate in CyberOps and Network Security, and I&apos;ve done vulnerability
+              assessment and defensive security work as an intern.
             </p>
-            <p className="text-muted-foreground leading-relaxed text-pretty">
-              With a strong commitment to continuous growth, I aim to leverage my technical expertise 
-              to contribute to impactful, secure infrastructure solutions while mentoring and inspiring 
-              others in technology.
+            <p>
+              Right now I&apos;m writing my B.Sc. thesis on classifying digital modulation types
+              from constellation images with a convolutional neural network, and looking for a
+              full-stack or cybersecurity internship.
             </p>
           </div>
 
-          {/* Highlight Cards */}
           <div className="grid gap-4">
-            {highlights.map((item, index) => (
-              <div
-                key={item.title}
-                className="group flex items-center gap-4 p-5 bg-card rounded-2xl border border-lavender-200 hover:border-primary/50 hover:shadow-lg hover:shadow-lavender-200/50 transition-all duration-300"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="flex-shrink-0 w-12 h-12 bg-lavender-100 rounded-xl flex items-center justify-center group-hover:bg-lavender-200 transition-colors duration-300">
-                  <item.icon className="w-5 h-5 text-primary" />
+            {focusAreas.map((area) => {
+              const Icon = icons[area.key]
+              return (
+                <div
+                  key={area.key}
+                  className="flex gap-4 rounded-xl border border-slate-200 p-5 transition-colors hover:border-teal-600/50"
+                >
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-slate-900">{area.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{area.text}</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-0.5">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.description}</p>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>
